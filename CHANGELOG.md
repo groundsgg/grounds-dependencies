@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/groundsgg/grounds-dependencies/compare/v1.0.0...v1.1.0) (2026-12-23)
+
+
+### Features
+
+* add the Minestom platform and its platform layer ([#7](https://github.com/groundsgg/grounds-dependencies/issues/7)) ([66699db](https://github.com/groundsgg/grounds-dependencies/commit/66699dbf29e15c647527754f70cba0d762fbebd8))
+
 ## [1.0.0](https://github.com/groundsgg/grounds-dependencies/compare/v0.1.0...v1.0.0) (2026-07-12)
 
 
