@@ -1,0 +1,23 @@
+name: Docker Build
+
+# Builds the platform layer image as a check and pushes nothing. A container
+# package created from this repository is expected to be public, and a public
+# package cannot be made private again, so pushing the image waits for that
+# decision.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reusable:
+    # The platform layer resolves packages of a private repository, which takes
+    # PACKAGES_TOKEN. Dependabot and fork pull requests run without Actions
+    # secrets, so the image build is skipped there.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    uses: groundsgg/.github/.github/workflows/docker-gradle-build-push.yml@main
+    secrets:
+      PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
