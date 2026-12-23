@@ -2,14 +2,13 @@
 
 JVM dependency platforms for Grounds projects.
 
-This repository publishes two Gradle platforms under the same version:
+This repository publishes two Gradle platforms and one container image, all under the same version:
 
 | Artifact | Content |
 | --- | --- |
 | `gg.grounds:grounds-dependencies` | External JVM dependency versions used by Grounds JVM projects |
 | `gg.grounds:grounds-minestom-platform` | The version set of a Minestom game: Grounds runtime, Minestom, shared libraries, and platform plugins |
-
-It also builds the platform layer, a container image with the platform plugins at the versions of `grounds-minestom-platform`. The image is not published yet.
+| `ghcr.io/groundsgg/grounds-dependencies` | The platform layer: the platform plugins at those versions, under `/platform` |
 
 ## grounds-dependencies
 
@@ -69,7 +68,7 @@ Only games and the platform layer import this platform. The runtime and the plug
 
 ### Platform Layer
 
-`./gradlew :layer:platformLayer` writes the platform layer to `layer/build/platform`: the platform plugins and everything they need that is not part of the base. The `Dockerfile` puts it under `/platform` of an image. Pull requests build that image as a check; it is not pushed to a registry yet.
+`./gradlew :layer:platformLayer` writes the platform layer to `layer/build/platform`: the platform plugins and everything they need that is not part of the base. The `Dockerfile` puts it under `/platform` in the image.
 
 | Owner | Modules | Runs from |
 | --- | --- | --- |
@@ -87,4 +86,4 @@ Resolving the layer reads packages of private repositories, so it needs GitHub P
 
 ## Publishing
 
-Releases are managed by Release Please. A version tag publishes both platforms to GitHub Packages.
+Releases are managed by Release Please. A version tag publishes both platforms to GitHub Packages and the platform layer image to GHCR.
